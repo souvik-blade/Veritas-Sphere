@@ -5,14 +5,14 @@ import { LOGO_URL } from "@/lib/config";
 
 const NAV = [
   { to: "/", label: "Home" },
-  { to: "/services", label: "Services" },
   { to: "/scholarships", label: "Scholarships" },
+  { to: "/study-abroad", label: "Study Abroad" },
+  { to: "/services", label: "Services" },
+  { to: "/additional-services", label: "Service Centre" },
   { to: "/apostille", label: "Apostille" },
-  { to: "/alumni", label: "Alumni" },
-  { to: "/about", label: "About" },
   { to: "/notice", label: "Notice" },
+  { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
-  { to: "/additional-services", label: "Additional Services" },
   { to: "/terms", label: "Terms & Conditions" },
 ];
 
@@ -49,7 +49,7 @@ function Navbar() {
             <NavLink
               key={n.to}
               to={n.to}
-              data-testid={`nav-${n.label.toLowerCase()}`}
+              data-testid={`nav-${n.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
               className={({ isActive }) =>
                 `link-underline text-[13px] font-medium transition-colors whitespace-nowrap ${
                   isActive ? "text-brand" : "text-brand-ink/80 hover:text-brand"
@@ -65,9 +65,6 @@ function Navbar() {
         <div className="hidden lg:flex items-center gap-2.5 shrink-0">
           <Link to="/claritas" className="px-3.5 py-1.5 rounded-full bg-brand-ink text-white text-[11px] font-semibold hover:bg-brand transition-colors inline-flex items-center gap-1.5 shadow-sm" data-testid="nav-cta-claritas">
             <Sparkles size={12} className="text-brand" /> Claritas MUN
-          </Link>
-          <Link to="/consultation" className="btn-brand text-[11px] py-2 px-3" data-testid="nav-cta-book">
-            Book Free Consultation
           </Link>
         </div>
 
@@ -92,7 +89,7 @@ function Navbar() {
               <NavLink
                 key={n.to}
                 to={n.to}
-                data-testid={`nav-mobile-${n.label.toLowerCase()}`}
+                data-testid={`nav-mobile-${n.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
                 className={({ isActive }) =>
                   `text-[15px] font-medium ${isActive ? "text-brand" : "text-brand-ink/85"}`
                 }
@@ -101,9 +98,6 @@ function Navbar() {
                 {n.label}
               </NavLink>
             ))}
-            <Link to="/consultation" className="btn-brand text-center mt-2" data-testid="nav-mobile-cta">
-              Book Free Consultation
-            </Link>
           </div>
         </div>
       )}
@@ -162,7 +156,7 @@ function Footer() {
             <li className="flex items-start gap-2"><Phone size={15} className="mt-0.5" strokeWidth={1.5} /> +91 94661 45196</li>
             <li className="flex items-start gap-2"><Mail size={15} className="mt-0.5" strokeWidth={1.5} /> veritassphere26@gmail.com</li>
             <li className="flex items-start gap-2"><MapPin size={15} className="mt-0.5" strokeWidth={1.5} /> Mon–Sat · 10am – 6pm</li>
-            <li className="text-white/60 text-xs mt-3">Udyam Reg No.<br/>UDYAM-OD-05-0063562</li>
+            <li className="text-white/60 text-xs mt-3">Udyam Registration No.:<br/>UDYAM-DL-05-0089519</li>
           </ul>
         </div>
       </div>

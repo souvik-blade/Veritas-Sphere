@@ -60,7 +60,7 @@ export default function Contact() {
             <ContactInfoCard icon={Phone} title="Call us" lines={["+91 94661 45196"]} hrefs={["tel:+919466145196"]} testid="contact-phones" />
             <ContactInfoCard icon={Mail} title="Email" lines={["veritassphere26@gmail.com"]} hrefs={["mailto:veritassphere26@gmail.com"]} testid="contact-email" />
             <ContactInfoCard icon={Clock} title="Office Hours" lines={["Mon – Sat", "10:00 am – 6:00 pm"]} testid="contact-hours" />
-            <ContactInfoCard icon={MapPin} title="Registered" lines={["Udyam · UDYAM-OD-05-0063562"]} testid="contact-udyam" />
+            <ContactInfoCard icon={MapPin} title="Registered" lines={["Udyam Registration No.: UDYAM-DL-05-0089519"]} testid="contact-udyam" />
 
             <div className="rounded-3xl bg-brand text-white p-6 relative overflow-hidden" data-testid="contact-whatsapp">
               <div className="absolute inset-0 grain opacity-25" />

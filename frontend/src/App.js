@@ -15,6 +15,7 @@ import AdditionalServices from "@/pages/AdditionalServices";
 import Terms from "@/pages/Terms";
 import Flipbook from "@/pages/Flipbook";
 import Claritas from "@/pages/Claritas";
+import StudyAbroad from "@/pages/StudyAbroad";
 
 export default function App() {
   return (
@@ -23,9 +24,10 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
+          <Route path="/scholarships" element={<Scholarships />} />
+          <Route path="/study-abroad" element={<StudyAbroad />} />
           <Route path="/services" element={<Services />} />
           <Route path="/apostille" element={<Apostille />} />
-          <Route path="/scholarships" element={<Scholarships />} />
           <Route path="/notice" element={<Notice />} />
           <Route path="/alumni" element={<Alumni />} />
           <Route path="/about" element={<About />} />

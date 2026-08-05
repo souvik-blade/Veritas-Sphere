@@ -30,7 +30,7 @@ export default function Home() {
           <div className="lg:col-span-7 fade-up">
             <div className="flex flex-wrap items-center gap-3 mb-4">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-brand-ink text-[11px] uppercase tracking-[0.2em] font-semibold border border-brand-line">
-                <span className="w-1.5 h-1.5 rounded-full bg-brand" /> Registered at Udyam · UDYAM-OD-05-0063562
+                <span className="w-1.5 h-1.5 rounded-full bg-brand" /> Udyam Registration No.: UDYAM-DL-05-0089519
               </div>
               <Link to="/claritas" className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-ink text-white text-[11px] font-semibold hover:bg-brand transition-all shadow-md border border-white/20 group">
                 <Sparkles size={13} className="text-brand group-hover:text-white transition-colors" />
