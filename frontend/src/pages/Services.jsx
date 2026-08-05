@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import { Check, Clock, Sparkles, ArrowRight, BookOpen, FileSignature, FileText, GraduationCap, Layers, Star, MessageCircle } from "lucide-react";
 import SectionTitle from "@/components/SectionTitle";
@@ -147,6 +148,21 @@ export default function Services() {
             <p className="text-center text-sm text-brand-muted mt-6">
               Extra customisation / urgency: <span className="font-semibold text-brand">+₹129</span> (varies by requirement)
             </p>
+
+            <div className="mt-16 p-8 rounded-3xl bg-white border border-brand-line shadow-sm flex flex-col md:flex-row items-center justify-between gap-6" data-testid="services-additional-banner">
+              <div>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 text-brand text-[11px] uppercase tracking-[0.2em] font-semibold mb-2">
+                  <Sparkles size={12} /> Specialized Support
+                </div>
+                <h3 className="font-display text-2xl font-bold text-brand-ink">Looking for Additional Services?</h3>
+                <p className="text-brand-muted text-sm mt-1 max-w-xl">
+                  Explore MSME Udyam Registration, Apostille & Attestation guidance, study material support, and extra academic assistance.
+                </p>
+              </div>
+              <Link to="/additional-services" className="btn-brand text-sm px-6 py-3 shrink-0 inline-flex items-center gap-2" data-testid="services-additional-cta">
+                View Additional Services <ArrowRight size={16} />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

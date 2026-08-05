@@ -1,17 +1,22 @@
 import React, { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { Menu, X, Phone, Mail, MapPin, Instagram, Facebook, Linkedin, Sparkles } from "lucide-react";
+import { Menu, X, Phone, Mail, MapPin, Instagram, Facebook, Linkedin, Sparkles, ChevronDown } from "lucide-react";
 import { LOGO_URL } from "@/lib/config";
 
 const NAV = [
   { to: "/", label: "Home" },
-  { to: "/scholarships", label: "Scholarships" },
   { to: "/study-abroad", label: "Study Abroad" },
-  { to: "/services", label: "Services" },
-  { to: "/additional-services", label: "Service Centre" },
+  { to: "/scholarships", label: "Scholarship" },
+  {
+    to: "/services",
+    label: "Services",
+    children: [
+      { to: "/services", label: "Main Services", desc: "SOP, Study Plan, Packages" },
+      { to: "/additional-services", label: "Additional Services", desc: "MSME Udyam & Support" },
+    ],
+  },
   { to: "/apostille", label: "Apostille" },
   { to: "/notice", label: "Notice" },
-  { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
   { to: "/terms", label: "Terms & Conditions" },
 ];
@@ -45,21 +50,65 @@ function Navbar() {
         </Link>
 
         <nav className="hidden lg:flex flex-1 items-center justify-evenly gap-2 mx-3 xl:mx-5">
-          {NAV.map((n) => (
-            <NavLink
-              key={n.to}
-              to={n.to}
-              data-testid={`nav-${n.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-              className={({ isActive }) =>
-                `link-underline text-[13px] font-medium transition-colors whitespace-nowrap ${
-                  isActive ? "text-brand" : "text-brand-ink/80 hover:text-brand"
-                }`
-              }
-              end={n.to === "/"}
-            >
-              {n.label}
-            </NavLink>
-          ))}
+          {NAV.map((n) => {
+            if (n.children) {
+              const isChildActive = n.children.some((c) => location.pathname === c.to);
+              return (
+                <div key={n.label} className="relative group py-2">
+                  <NavLink
+                    to={n.to}
+                    data-testid={`nav-${n.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                    className={({ isActive }) =>
+                      `link-underline text-[13px] font-medium transition-colors whitespace-nowrap inline-flex items-center gap-1 ${
+                        isActive || isChildActive ? "text-brand font-semibold" : "text-brand-ink/80 hover:text-brand"
+                      }`
+                    }
+                    end={false}
+                  >
+                    {n.label}
+                    <ChevronDown size={12} className="transition-transform duration-200 group-hover:rotate-180 text-brand-muted group-hover:text-brand" />
+                  </NavLink>
+
+                  <div className="absolute top-full left-1/2 -translate-x-1/2 pt-1 w-52 hidden group-hover:block transition-all z-50">
+                    <div className="bg-white rounded-xl shadow-xl border border-brand-line p-1.5 flex flex-col gap-1 backdrop-blur-xl">
+                      {n.children.map((child) => (
+                        <NavLink
+                          key={child.to}
+                          to={child.to}
+                          data-testid={`nav-${child.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                          className={({ isActive }) =>
+                            `px-3 py-2 rounded-lg text-xs font-medium transition-colors flex flex-col ${
+                              isActive ? "bg-brand/10 text-brand font-semibold" : "text-brand-ink/80 hover:bg-brand-cream hover:text-brand"
+                            }`
+                          }
+                          end={child.to === "/services"}
+                        >
+                          <span>{child.label}</span>
+                          {child.desc && <span className="text-[10px] text-brand-muted font-normal mt-0.5">{child.desc}</span>}
+                        </NavLink>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              );
+            }
+
+            return (
+              <NavLink
+                key={n.to}
+                to={n.to}
+                data-testid={`nav-${n.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                className={({ isActive }) =>
+                  `link-underline text-[13px] font-medium transition-colors whitespace-nowrap ${
+                    isActive ? "text-brand font-semibold" : "text-brand-ink/80 hover:text-brand"
+                  }`
+                }
+                end={n.to === "/"}
+              >
+                {n.label}
+              </NavLink>
+            );
+          })}
         </nav>
 
         <div className="hidden lg:flex items-center gap-2.5 shrink-0">
@@ -85,19 +134,54 @@ function Navbar() {
               <span className="flex items-center gap-2"><Sparkles size={14} className="text-brand" /> Claritas MUN Hub</span>
               <span>→</span>
             </Link>
-            {NAV.map((n) => (
-              <NavLink
-                key={n.to}
-                to={n.to}
-                data-testid={`nav-mobile-${n.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-                className={({ isActive }) =>
-                  `text-[15px] font-medium ${isActive ? "text-brand" : "text-brand-ink/85"}`
-                }
-                end={n.to === "/"}
-              >
-                {n.label}
-              </NavLink>
-            ))}
+            {NAV.map((n) => {
+              if (n.children) {
+                const isChildActive = n.children.some((c) => location.pathname === c.to);
+                return (
+                  <div key={n.label} className="flex flex-col gap-2">
+                    <NavLink
+                      to={n.to}
+                      data-testid={`nav-mobile-${n.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                      className={`text-[15px] font-semibold flex items-center justify-between ${
+                        isChildActive ? "text-brand" : "text-brand-ink/85"
+                      }`}
+                      end={false}
+                    >
+                      <span>{n.label}</span>
+                    </NavLink>
+                    <div className="pl-3 flex flex-col gap-2 border-l-2 border-brand-line ml-1">
+                      {n.children.map((child) => (
+                        <NavLink
+                          key={child.to}
+                          to={child.to}
+                          data-testid={`nav-mobile-${child.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                          className={({ isActive }) =>
+                            `text-[14px] font-medium ${isActive ? "text-brand font-semibold" : "text-brand-ink/75 hover:text-brand"}`
+                          }
+                          end={child.to === "/services"}
+                        >
+                          {child.label}
+                        </NavLink>
+                      ))}
+                    </div>
+                  </div>
+                );
+              }
+
+              return (
+                <NavLink
+                  key={n.to}
+                  to={n.to}
+                  data-testid={`nav-mobile-${n.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                  className={({ isActive }) =>
+                    `text-[15px] font-medium ${isActive ? "text-brand" : "text-brand-ink/85"}`
+                  }
+                  end={n.to === "/"}
+                >
+                  {n.label}
+                </NavLink>
+              );
+            })}
           </div>
         </div>
       )}
@@ -133,11 +217,29 @@ function Footer() {
         <div>
           <div className="text-white/50 text-[11px] uppercase tracking-[0.18em] mb-4">Quick Links</div>
           <ul className="space-y-3 text-sm">
-            {NAV.map((n) => (
-              <li key={n.to}>
-                <Link to={n.to} className="text-white/85 hover:text-brand transition-colors">{n.label}</Link>
-              </li>
-            ))}
+            {NAV.map((n) => {
+              if (n.children) {
+                return (
+                  <React.Fragment key={n.label}>
+                    <li>
+                      <Link to={n.to} className="text-white/85 hover:text-brand transition-colors">{n.label}</Link>
+                    </li>
+                    {n.children.filter((c) => c.to !== n.to).map((child) => (
+                      <li key={child.to} className="pl-3.5">
+                        <Link to={child.to} className="text-white/70 hover:text-brand transition-colors text-xs flex items-center gap-1">
+                          <span className="text-brand/60">└</span> {child.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </React.Fragment>
+                );
+              }
+              return (
+                <li key={n.to}>
+                  <Link to={n.to} className="text-white/85 hover:text-brand transition-colors">{n.label}</Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
         <div>
