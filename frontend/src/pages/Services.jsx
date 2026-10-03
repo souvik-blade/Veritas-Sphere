@@ -9,7 +9,6 @@ const PLANS = [
   {
     id: "PS_SOP",
     name: "Personal Statement / SOP",
-    price: 999,
     timeline: "5–6 work days",
     desc: "A standout PS or SOP crafted around your story, achievements, and target programme.",
     bullets: ["Story-mining call", "2 personalised drafts", "1 revision", "Tailored to your scholarship"],
@@ -18,7 +17,6 @@ const PLANS = [
   {
     id: "SP",
     name: "Study Plan (SP)",
-    price: 799,
     timeline: "5–6 work days",
     desc: "An academic study plan that aligns your goals with research interests and faculty fit.",
     bullets: ["Faculty/research mapping", "Goal–research alignment", "Academic tone editing", "Format per scholarship"],
@@ -27,7 +25,6 @@ const PLANS = [
   {
     id: "BOTH",
     name: "PS/SOP + SP Combo",
-    price: 1499,
     timeline: "10–12 work days",
     desc: "The complete writing kit — PS/SOP and Study Plan together, perfectly aligned.",
     bullets: ["Everything in PS & SP", "Cross-document consistency", "Strategic narrative", "Priority turnaround"],
@@ -38,7 +35,6 @@ const PLANS = [
   {
     id: "GUIDANCE",
     name: "Scholarship Guidance",
-    price: 399,
     timeline: "4–5 work days",
     desc: "Personalised scholarship matching, document checklists and country-specific tips.",
     bullets: ["Eligibility check", "Country-specific tips", "Document checklist", "Strategy session"],
@@ -47,7 +43,6 @@ const PLANS = [
   {
     id: "CONSULTANCY",
     name: "Consultancy",
-    price: 349,
     timeline: "4–6 work days",
     desc: "University selection, registration walkthrough, language prep & visa orientation.",
     bullets: ["University shortlisting", "Registration help", "Language exam guidance", "Visa preparation"],
@@ -56,11 +51,18 @@ const PLANS = [
   {
     id: "ADMISSION",
     name: "Admission & Application",
-    price: 549,
     timeline: "2–3 work days",
     desc: "We help you fill admission forms accurately for chosen scholarships and universities.",
     bullets: ["Form filling support", "Document attachment", "Submission walkthrough", "Confirmation tracking"],
     icon: FileText,
+  },
+  {
+    id: "MENTORSHIP",
+    name: "Only Mentorship Service",
+    timeline: "Flexible",
+    desc: "1-on-1 personalized mentorship to guide you through your entire application journey.",
+    bullets: ["Direct 1-on-1 sessions", "Application strategy", "Doubt clearance", "Ongoing support"],
+    icon: MessageCircle,
   },
 ];
 
@@ -68,7 +70,6 @@ const PACKAGES_BUNDLE = [
   {
     id: "MINI",
     name: "Mini Package",
-    price: 1299,
     timeline: "7 work days",
     desc: "One PS/SOP or SP + Admission Guidance — ideal for a single targeted application.",
     bullets: ["1× PS / SOP or SP", "Admission guidance", "Personalised mentor", "1 round of revisions"],
@@ -76,7 +77,6 @@ const PACKAGES_BUNDLE = [
   {
     id: "FULL",
     name: "Full Package",
-    price: 2799,
     timeline: "7–10 work days",
     desc: "Personalised PS, SOP & SP + university selection + extracurricular write-ups + admission help.",
     bullets: ["PS + SOP + SP", "University shortlisting", "Extracurricular certificates", "Priority admission help"],
@@ -146,7 +146,7 @@ export default function Services() {
             </div>
 
             <p className="text-center text-sm text-brand-muted mt-6">
-              Extra customisation / urgency: <span className="font-semibold text-brand">+₹129</span> (varies by requirement)
+              Extra customisation / urgency support available upon requirement inquiry
             </p>
 
             <div className="mt-16 p-8 rounded-3xl bg-white border border-brand-line shadow-sm flex flex-col md:flex-row items-center justify-between gap-6" data-testid="services-additional-banner">
@@ -246,11 +246,7 @@ function PlanCard({ plan, index, large = false }) {
       </div>
       <h3 className={`font-display text-2xl font-bold mt-5 ${featured ? "text-white" : "text-brand-ink"}`}>{plan.name}</h3>
       <p className={`mt-2 text-[15px] leading-relaxed ${featured ? "text-white/85" : "text-brand-muted"}`}>{plan.desc}</p>
-      <div className="flex items-end gap-2 mt-6">
-        <div className={`font-display text-5xl font-black ${featured ? "text-white" : "text-brand-ink"}`}>₹{plan.price}</div>
-        <div className={`mb-2 text-sm ${featured ? "text-white/70" : "text-brand-muted"}`}>/ engagement</div>
-      </div>
-      <div className={`text-xs uppercase tracking-[0.18em] mt-1 ${featured ? "text-white/80" : "text-brand-muted"}`}>
+      <div className={`text-xs uppercase tracking-[0.18em] mt-5 ${featured ? "text-white/80" : "text-brand-muted"}`}>
         Timeline · {plan.timeline}
       </div>
       <ul className={`mt-6 space-y-2.5 text-[14px] ${featured ? "text-white/90" : "text-brand-ink/85"}`}>
@@ -289,7 +285,7 @@ function BookingForm() {
   const onSubmit = (e) => {
     e.preventDefault();
     const pkgObj = PACKAGES.find((p) => p.value === form.package);
-    const pkgLabel = pkgObj ? `${pkgObj.label} (₹${pkgObj.price})` : form.package;
+    const pkgLabel = pkgObj ? pkgObj.label : form.package;
 
     saveToGoogleSheet({
       form_type: "Package Booking",
@@ -332,7 +328,7 @@ function BookingForm() {
             required
           >
             {PACKAGES.map((p) => (
-              <option key={p.value} value={p.value}>{p.label} · ₹{p.price}</option>
+              <option key={p.value} value={p.value}>{p.label}</option>
             ))}
           </select>
         </div>

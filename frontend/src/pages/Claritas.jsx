@@ -155,7 +155,7 @@ export default function Claritas() {
           </h1>
           
           <p className="mt-6 text-white/80 text-lg sm:text-xl max-w-2xl leading-relaxed">
-            Welcome to <strong className="text-white">Claritas MUN</strong> — a dedicated youth diplomacy & Model United Nations hub powered by Veritas Sphere. Designed for parliamentary mastery, substantive debate, and delegate excellence.
+            Welcome to <strong className="text-white">Claritas MUN</strong> — a dedicated youth diplomacy & Model United Nations hub powered by Veritas Sphere. Designed for substantive debate, and delegate excellence.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -167,22 +167,14 @@ export default function Claritas() {
             </a>
           </div>
 
-          <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4 border-t border-white/10 pt-8">
+          <div className="mt-14 grid grid-cols-2 md:grid-cols-2 gap-4 border-t border-white/10 pt-8 max-w-lg">
             <div>
               <div className="font-display text-3xl font-bold text-brand">9+</div>
               <div className="text-xs uppercase tracking-wider text-white/60 mt-1">Simulated Committees</div>
             </div>
             <div>
-              <div className="font-display text-3xl font-bold text-white">500+</div>
+              <div className="font-display text-3xl font-bold text-white">200+</div>
               <div className="text-xs uppercase tracking-wider text-white/60 mt-1">Expected Delegates</div>
-            </div>
-            <div>
-              <div className="font-display text-3xl font-bold text-brand">15+</div>
-              <div className="text-xs uppercase tracking-wider text-white/60 mt-1">Free Preparation Guides</div>
-            </div>
-            <div>
-              <div className="font-display text-3xl font-bold text-white">100%</div>
-              <div className="text-xs uppercase tracking-wider text-white/60 mt-1">Delegate-First Mentorship</div>
             </div>
           </div>
         </div>
@@ -191,8 +183,8 @@ export default function Claritas() {
       {/* Conference Overview */}
       <section className="section bg-brand-cream" data-testid="claritas-overview">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="grid lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-6">
+          <div className="grid lg:grid-cols-1 gap-12 items-center">
+            <div className="lg:col-span-1 max-w-4xl">
               <SectionTitle
                 title="The Claritas Advantage"
                 subtitle="Built by seasoned MUN chairs and national delegates for an unmatched conference experience."
@@ -216,68 +208,12 @@ export default function Claritas() {
               </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="rounded-3xl bg-brand-ink p-8 text-white relative overflow-hidden shadow-2xl">
-                <div className="absolute inset-0 grain opacity-25" />
-                <div className="relative z-10">
-                  <div className="text-[11px] uppercase tracking-[0.2em] text-brand font-semibold">Claritas Communiqué</div>
-                  <h3 className="font-display text-2xl font-bold text-white mt-2">Delegate-First Philosophy</h3>
-                  <p className="mt-4 text-white/70 text-sm leading-relaxed">
-                    "Every delegate deserves a platform where their voice is heard, their position paper is thoroughly reviewed, and their parliamentary skills are genuinely sharpened."
-                  </p>
 
-                  <div className="mt-6 pt-6 border-t border-white/10 flex items-center justify-between text-xs text-white/60">
-                    <span>Claritas Secretariat · Veritas Sphere</span>
-                    <span className="font-mono text-brand">New Delhi, India</span>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* Committees Directory */}
-      <section id="committees" className="section bg-white" data-testid="claritas-committees">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <SectionTitle
-            title="Simulated Committees"
-            subtitle="Choose your committee and agenda for Claritas MUN 2026."
-          />
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
-            {COMMITTEES.map((c) => (
-              <div key={c.id} className="rounded-3xl border border-brand-line p-6 hover:shadow-xl transition-all flex flex-col justify-between bg-white group">
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className={`text-[10px] uppercase font-bold tracking-wider px-3 py-1 rounded-full border ${c.badgeColor}`}>
-                      {c.tag}
-                    </span>
-                    <span className="text-[11px] font-semibold text-brand-muted">{c.difficulty}</span>
-                  </div>
-
-                  <h3 className="font-display text-xl font-bold text-brand-ink group-hover:text-brand transition-colors">
-                    {c.name}
-                  </h3>
-
-                  <div className="mt-4 p-3.5 rounded-2xl bg-brand-cream border border-brand-line">
-                    <div className="text-[10px] uppercase tracking-widest text-brand-muted font-bold mb-1">Agenda</div>
-                    <p className="text-xs text-brand-ink font-medium leading-relaxed">{c.agenda}</p>
-                  </div>
-
-                  <p className="mt-4 text-xs text-brand-muted leading-relaxed">{c.desc}</p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-brand-line flex items-center justify-between">
-                  <a href="#register" onClick={() => setForm({ ...form, preferred_committee: c.id })} className="text-xs font-bold text-brand hover:underline inline-flex items-center gap-1">
-                    Apply for {c.id} <ChevronRight size={14} />
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Free Delegate Resources */}
       <section className="section bg-brand-cream" data-testid="claritas-resources">

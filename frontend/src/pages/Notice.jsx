@@ -1,13 +1,24 @@
 import React from "react";
-import { Calendar, Briefcase } from "lucide-react";
+import { Calendar, Briefcase, BookOpen, GraduationCap, Sparkles, ExternalLink } from "lucide-react";
+import { Link } from "react-router-dom";
 import SectionTitle from "@/components/SectionTitle";
 
 const NOTICES = [
   {
-    type: "Internship",
-    icon: Briefcase,
-    title: "Internship Opportunity — Applications Opening Soon",
-    body: "Veritas Sphere will soon be opening internship slots for the upcoming cohort. Stipend-based opportunities for college students passionate about scholarships and study-abroad guidance. Applications are not yet open — stay tuned for the announcement.",
+    type: "Course Launch",
+    icon: BookOpen,
+    title: "Korean Language Training Program — Registrations Open",
+    body: "Registrations are officially open for our structured Korean Language Training Program covering Level 1, Level 2, and Level 1+2 Combo. Classes run 3 days per week (2 hours per session). Exact timings and days will be announced soon. Fill out the official registration form directly on our Courses page.",
+    link: "/courses",
+    linkText: "View Course & Fill Registration Form →",
+  },
+  {
+    type: "Youth Diplomacy",
+    icon: Sparkles,
+    title: "Claritas MUN Hub — Rules of Procedure Bootcamp",
+    body: "Claritas MUN Division is launching delegate training bootcamps, committee allocations (UNSC, UNGA, Crisis), and 1-on-1 RoP mentorship sessions.",
+    link: "/claritas",
+    linkText: "Visit Claritas MUN Hub →",
   },
 ];
 
@@ -25,7 +36,7 @@ export default function Notice() {
               Updates, deadlines & opportunities — all in one place.
             </h1>
             <p className="mt-5 text-brand-muted text-lg leading-relaxed">
-              Stay current on scholarship cycles, internship openings, webinars and activity drops from Veritas Sphere.
+              Stay current on scholarship cycles, course launches, internship openings, webinars and activity drops from Veritas Sphere.
             </p>
           </div>
         </div>
@@ -33,7 +44,7 @@ export default function Notice() {
 
       <section className="section bg-brand-cream" data-testid="notice-list">
         <div className="max-w-5xl mx-auto px-6 lg:px-10">
-          <SectionTitle eyebrow="Upcoming" title="What's coming up." subtitle="Exact dates will be announced closer to launch — stay tuned." />
+          <SectionTitle eyebrow="Latest Announcements" title="Active Notices & Updates" subtitle="Check out our latest course announcements, scholarship intakes, and student opportunities." />
           <ol className="mt-12 relative space-y-6">
             {NOTICES.map((n, i) => (
               <li key={i} className="fade-up" style={{ animationDelay: `${i * 60}ms` }} data-testid={`notice-${i}`}>
@@ -44,10 +55,17 @@ export default function Notice() {
                     </div>
                     <div className="flex-1">
                       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 text-brand text-[11px] uppercase tracking-[0.18em] font-semibold">
-                        <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" /> Upcoming · {n.type}
+                        <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" /> Latest Notice · {n.type}
                       </div>
                       <div className="font-display text-xl font-bold text-brand-ink mt-3">{n.title}</div>
                       <p className="text-brand-muted text-[15px] leading-relaxed mt-2">{n.body}</p>
+                      {n.link && (
+                        <div className="mt-4">
+                          <Link to={n.link} className="text-xs font-semibold text-brand hover:underline inline-flex items-center gap-1">
+                            {n.linkText}
+                          </Link>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>

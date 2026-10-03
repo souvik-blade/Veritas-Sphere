@@ -12,6 +12,7 @@ import About from "@/pages/About";
 import Contact from "@/pages/Contact";
 import Consultation from "@/pages/Consultation";
 import AdditionalServices from "@/pages/AdditionalServices";
+import Courses from "@/pages/Courses";
 import Terms from "@/pages/Terms";
 import Flipbook from "@/pages/Flipbook";
 import Claritas from "@/pages/Claritas";
@@ -24,13 +25,15 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
-          <Route path="/scholarships" element={<Scholarships />} />
           <Route path="/study-abroad" element={<StudyAbroad />} />
+          <Route path="/scholarships" element={<Scholarships />} />
+          <Route path="/courses" element={<Courses />} />
+          <Route path="/courses/korean-language" element={<Courses />} />
           <Route path="/services" element={<Services />} />
           <Route path="/apostille" element={<Apostille />} />
-          <Route path="/notice" element={<Notice />} />
           <Route path="/alumni" element={<Alumni />} />
           <Route path="/about" element={<About />} />
+          <Route path="/notice" element={<Notice />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/consultation" element={<Consultation />} />
           <Route path="/additional-services" element={<AdditionalServices />} />

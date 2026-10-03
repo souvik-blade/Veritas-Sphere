@@ -61,12 +61,13 @@ export const saveToGoogleSheet = async (data) => {
 };
 
 export const PACKAGES = [
-  { value: "PS_SOP", label: "Personal Statement / SOP", price: 999 },
-  { value: "SP", label: "Study Plan (SP)", price: 799 },
-  { value: "BOTH", label: "PS/SOP + SP (Combo)", price: 1499 },
-  { value: "GUIDANCE", label: "Scholarship Guidance", price: 399 },
-  { value: "CONSULTANCY", label: "Consultancy", price: 349 },
-  { value: "ADMISSION", label: "Admission & Application", price: 549 },
-  { value: "MINI", label: "Mini Package", price: 1299 },
-  { value: "FULL", label: "Full Package", price: 2799 },
+  { value: "PS_SOP", label: "Personal Statement / SOP" },
+  { value: "SP", label: "Study Plan (SP)" },
+  { value: "BOTH", label: "PS/SOP + SP (Combo)" },
+  { value: "GUIDANCE", label: "Scholarship Guidance" },
+  { value: "CONSULTANCY", label: "Consultancy" },
+  { value: "ADMISSION", label: "Admission & Application" },
+  { value: "MENTORSHIP", label: "Mentorship Service" },
+  { value: "MINI", label: "Mini Package" },
+  { value: "FULL", label: "Full Package" },
 ];

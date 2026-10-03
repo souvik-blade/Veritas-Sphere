@@ -28,12 +28,14 @@ const FUNDING_MODES = [
 ];
 
 const DESTINATIONS = [
+  { country: "Asia", flag: "🌏", options: "Top Universities and Regional Scholarships" },
+  { country: "Europe", flag: "🇪🇺", options: "Erasmus Mundus, DAAD, and European Excellence Awards" },
+  { country: "Australia", flag: "🇦🇺", options: "Australia Awards and Vice-Chancellor Scholarships" },
+  { country: "New Zealand", flag: "🇳🇿", options: "Manaaki New Zealand Scholarships and University Grants" },
   { country: "United Kingdom", flag: "🇬🇧", options: "Chevening, GREAT, Commonwealth & University Merit Awards" },
-  { country: "Germany & EU", flag: "🇩🇪", options: "DAAD, Zero-Tuition Public Unis, Erasmus Mundus" },
-  { country: "South Korea & Japan", flag: "🇰🇷", options: "GKS (KGSP), MEXT, JASSO & Global Korea Grants" },
-  { country: "USA & Canada", flag: "🇺🇸", options: "Fulbright, Graduate Assistantships, Institutional Aid" },
-  { country: "Australia & NZ", flag: "🇦🇺", options: "Australia Awards, Vice-Chancellor International Scholarships" },
-  { country: "China & Taiwan", flag: "🇨🇳", options: "CSC Chinese Govt, MOE Taiwan & University Fellowships" },
+  { country: "Ireland", flag: "🇮🇪", options: "Government of Ireland International Education Scholarships" },
+  { country: "Canada", flag: "🇨🇦", options: "Vanier CGS, Trudeau Foundation, and University Fellowships" },
+  { country: "USA", flag: "🇺🇸", options: "Fulbright, Graduate Assistantships, Institutional Aid" },
 ];
 
 export default function StudyAbroad() {
@@ -123,6 +125,11 @@ export default function StudyAbroad() {
                 <div className="text-xs text-brand-muted mt-2 leading-relaxed">{d.options}</div>
               </div>
             ))}
+          </div>
+          <div className="mt-12 text-center">
+            <Link to="/contact" className="inline-flex items-center gap-2 btn-brand text-sm px-6 py-3.5">
+              Enquire for further details <ArrowRight size={16} />
+            </Link>
           </div>
         </div>
       </section>

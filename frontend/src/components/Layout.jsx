@@ -8,6 +8,13 @@ const NAV = [
   { to: "/study-abroad", label: "Study Abroad" },
   { to: "/scholarships", label: "Scholarship" },
   {
+    to: "/courses",
+    label: "Courses",
+    children: [
+      { to: "/courses", label: "Korean Language Training program", desc: "Level 1, Level 2 & Combo" },
+    ],
+  },
+  {
     to: "/services",
     label: "Services",
     children: [
@@ -16,8 +23,9 @@ const NAV = [
     ],
   },
   { to: "/apostille", label: "Apostille" },
+  { to: "/alumni", label: "Alumni" },
+  { to: "/about", label: "About" },
   { to: "/notice", label: "Notice" },
-  { to: "/contact", label: "Contact" },
   { to: "/terms", label: "Terms & Conditions" },
 ];
 

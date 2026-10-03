@@ -74,16 +74,12 @@ export default function About() {
       <section className="section bg-white" data-testid="about-founder">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-4">
-            <div className="w-full max-w-[400px] mx-auto aspect-[4/5] rounded-3xl bg-brand-cream border border-brand-line relative overflow-hidden">
-              <img src="/assets/images/rajiv-malik.jpg" alt="Rajiv Malik" className="absolute inset-0 !w-full !h-full !max-w-none object-cover object-center" />
-          <div className="hidden">
-                <div className="w-24 h-24 rounded-full bg-brand text-white grid place-items-center mx-auto font-display text-3xl font-black">RM</div>
-                <div className="mt-5 text-[11px] uppercase tracking-[0.18em] text-brand-muted">Founder photo space</div>
-              </div>
+            <div className="w-full max-w-[400px] mx-auto aspect-[4/5] rounded-3xl bg-brand/5 border border-brand/10 relative overflow-hidden flex flex-col items-center justify-end">
+              <img src="/founder.png" alt="Sanskriti Shahu" className="w-[90%] h-auto object-contain drop-shadow-2xl z-10" />
             </div>
           </div>
           <div className="lg:col-span-8">
-            <SectionTitle eyebrow="Founder" title="Rajiv Malik" subtitle="Founder of Veritas Sphere" />
+            <SectionTitle eyebrow="Founder" title="SANSKRITI SHAHU" subtitle="Founder of Veritas Sphere" />
             <p className="mt-6 text-brand-muted text-lg leading-relaxed max-w-3xl">
               The vision behind Veritas Sphere was to create a mentorship platform that empowers students with clarity, honesty, and structured guidance for their study abroad journey. Built on the belief that every dream deserves the right support, the foundation of this initiative is to transform aspirations into achievements through dedicated mentorship.
             </p>
