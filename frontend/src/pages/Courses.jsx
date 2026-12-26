@@ -20,8 +20,8 @@ import { WHATSAPP_NUMBERS } from "@/lib/config";
 
 const GOOGLE_FORM_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLSdYdmOIO36KHz-PA0LCuA2pxHMgEvnBcF1u50ZgTv1ByEGkVw/viewform?usp=sharing&ouid=104753931632940977221";
-const PHONE_NUMBER = "+91 94661 45196";
-const RAW_PHONE = "919466145196";
+const PHONE_NUMBER = "+91 93113 72654";
+const RAW_PHONE = "919311372654";
 
 const COURSE_LEVELS = [
   {
