@@ -23,7 +23,7 @@ import {
 import SectionTitle from "@/components/SectionTitle";
 import { WHATSAPP_NUMBERS } from "@/lib/config";
 
-const WA_NUMBER = WHATSAPP_NUMBERS[0]?.number || "919466145196";
+const WA_NUMBER = WHATSAPP_NUMBERS[0]?.number || "919311372654";
 
 const SERVICE_CATEGORIES = [
   {
@@ -282,7 +282,7 @@ export default function AdditionalServices() {
               className="btn-brand text-base py-3.5 px-8 inline-flex items-center gap-3 shadow-[0_20px_40px_-15px_rgba(236,92,83,0.5)]"
               data-testid="additional-banner-whatsapp-btn"
             >
-              <MessageCircle size={22} /> Chat on WhatsApp +91 94661 45196
+              <MessageCircle size={22} /> Chat on WhatsApp +91 93113 72654
             </a>
           </div>
 

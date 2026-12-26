@@ -19,7 +19,7 @@ export default function Contact() {
       message: form.message,
     });
 
-    const waNumber = WHATSAPP_NUMBERS[0]?.number || "919466145196";
+    const waNumber = WHATSAPP_NUMBERS[0]?.number || "919311372654";
     const text =
       `*General Contact Inquiry*\n\n` +
       `*Name:* ${form.full_name}\n` +
@@ -57,7 +57,7 @@ export default function Contact() {
         <div className="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-10">
           {/* Left — info */}
           <aside className="lg:col-span-5 space-y-5">
-            <ContactInfoCard icon={Phone} title="Call us" lines={["+91 94661 45196"]} hrefs={["tel:+919466145196"]} testid="contact-phones" />
+            <ContactInfoCard icon={Phone} title="Call us" lines={["+91 93113 72654"]} hrefs={["tel:+919311372654"]} testid="contact-phones" />
             <ContactInfoCard icon={Mail} title="Email" lines={["veritassphere26@gmail.com"]} hrefs={["mailto:veritassphere26@gmail.com"]} testid="contact-email" />
             <ContactInfoCard icon={Clock} title="Office Hours" lines={["Mon – Sat", "10:00 am – 6:00 pm"]} testid="contact-hours" />
             <ContactInfoCard icon={MapPin} title="Registered" lines={["Udyam Registration No.: UDYAM-DL-05-0089519"]} testid="contact-udyam" />

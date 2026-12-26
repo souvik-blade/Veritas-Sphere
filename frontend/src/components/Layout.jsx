@@ -263,7 +263,7 @@ function Footer() {
         <div>
           <div className="text-white/50 text-[11px] uppercase tracking-[0.18em] mb-4">Contact</div>
           <ul className="space-y-3 text-sm text-white/85">
-            <li className="flex items-start gap-2"><Phone size={15} className="mt-0.5" strokeWidth={1.5} /> +91 94661 45196</li>
+            <li className="flex items-start gap-2"><Phone size={15} className="mt-0.5" strokeWidth={1.5} /> +91 93113 72654</li>
             <li className="flex items-start gap-2"><Mail size={15} className="mt-0.5" strokeWidth={1.5} /> veritassphere26@gmail.com</li>
             <li className="flex items-start gap-2"><MapPin size={15} className="mt-0.5" strokeWidth={1.5} /> Mon–Sat · 10am – 6pm</li>
             <li className="text-white/60 text-xs mt-3">Udyam Registration No.:<br/>UDYAM-DL-05-0089519</li>

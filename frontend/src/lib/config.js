@@ -1,7 +1,7 @@
 export const LOGO_URL = "/images/veritas-logo.jpg";
 
 export const WHATSAPP_NUMBERS = [
-  { label: "+91 94661 45196", number: "919466145196" },
+  { label: "+91 93113 72654", number: "919311372654" },
 ];
 
 export const GOOGLE_SHEET_URL =

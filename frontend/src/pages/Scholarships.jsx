@@ -253,7 +253,7 @@ function ApplyModal({ scholarship, onClose }) {
       birth_date: form.birth_date,
     });
 
-    const waNumber = WHATSAPP_NUMBERS[0]?.number || "919466145196";
+    const waNumber = WHATSAPP_NUMBERS[0]?.number || "919311372654";
     const text =
       `*Scholarship Application Request*\n\n` +
       `*Scholarship:* ${scholarship?.flag} ${scholarship?.title}\n` +

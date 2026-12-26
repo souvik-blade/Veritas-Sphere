@@ -21,7 +21,7 @@ import {
 import SectionTitle from "@/components/SectionTitle";
 import { WHATSAPP_NUMBERS, saveToGoogleSheet } from "@/lib/config";
 
-const WA_NUMBER = WHATSAPP_NUMBERS[0]?.number || "919466145196";
+const WA_NUMBER = WHATSAPP_NUMBERS[0]?.number || "919311372654";
 
 const COMMITTEES = [
   {

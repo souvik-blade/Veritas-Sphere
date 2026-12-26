@@ -3,7 +3,7 @@ import { ArrowRight, FileCheck2, Languages, ShieldCheck, Stamp, Truck, Clock, Im
 import SectionTitle from "@/components/SectionTitle";
 import { WHATSAPP_NUMBERS } from "@/lib/config";
 
-const WA_NUMBER = WHATSAPP_NUMBERS[0]?.number || "919466145196";
+const WA_NUMBER = WHATSAPP_NUMBERS[0]?.number || "919311372654";
 
 const WA_URL = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Hi, I would like to contact you to place an apostille order, check sample documents, and get a price quote.")}`;
 
@@ -145,7 +145,7 @@ export default function Apostille() {
               className="btn-brand text-base py-3.5 px-8 inline-flex items-center gap-3 shadow-[0_20px_40px_-15px_rgba(236,92,83,0.5)]"
               data-testid="apostille-banner-whatsapp-btn"
             >
-              <MessageCircle size={22} /> Contact us for order on WhatsApp (+91 94661 45196)
+              <MessageCircle size={22} /> Contact us for order on WhatsApp (+91 93113 72654)
             </a>
           </div>
 

@@ -114,7 +114,7 @@ export default function Services() {
                 Require a customized combination? Contact our team for bespoke package options and tailored details.
               </span>
               <a
-                href={`https://wa.me/${WHATSAPP_NUMBERS[0]?.number || "919466145196"}?text=${encodeURIComponent("Hi, I would like to inquire about a custom/bespoke service package and additional details.")}`}
+                href={`https://wa.me/${WHATSAPP_NUMBERS[0]?.number || "919311372654"}?text=${encodeURIComponent("Hi, I would like to inquire about a custom/bespoke service package and additional details.")}`}
                 target="_blank"
                 rel="noreferrer"
                 className="btn-brand text-xs py-2 px-4.5 inline-flex items-center gap-1.5 font-semibold shrink-0"
@@ -296,7 +296,7 @@ function BookingForm() {
       notes: form.notes,
     });
 
-    const waNumber = WHATSAPP_NUMBERS[0]?.number || "919466145196";
+    const waNumber = WHATSAPP_NUMBERS[0]?.number || "919311372654";
 
     const text =
       `*Package Booking Request*\n\n` +

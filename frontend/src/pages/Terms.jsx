@@ -8,7 +8,7 @@ const RULE_PAGES = [
   { title: "Documents & Reviews", body: "Students must provide accurate information and original documents. Veritas Sphere may suggest improvements, but applicants remain responsible for final submission accuracy." },
   { title: "Apostille Services", body: "Apostille timelines may vary by issuing authority, public holidays, document type and courier availability. Sample images or previews are shared for verification before dispatch where applicable." },
   { title: "Payments & Refunds", body: "Paid services begin after confirmation. Refund eligibility depends on service stage, work completed and third-party processing costs already incurred." },
-  { title: "Privacy & Communication", body: "Contact details and academic information are used only for service delivery, follow-up and coordination. Official communication may happen through phone, email or WhatsApp at +91 94661 45196." },
+  { title: "Privacy & Communication", body: "Contact details and academic information are used only for service delivery, follow-up and coordination. Official communication may happen through phone, email or WhatsApp at +91 93113 72654." },
 ];
 
 export default function Terms() {

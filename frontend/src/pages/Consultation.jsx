@@ -31,7 +31,7 @@ export default function Consultation() {
       goals: form.goals,
     });
 
-    const waNumber = WHATSAPP_NUMBERS[0]?.number || "919466145196";
+    const waNumber = WHATSAPP_NUMBERS[0]?.number || "919311372654";
     const text =
       `*Free Consultation Request*\n\n` +
       `*Name:* ${form.candidate_name}\n` +
